@@ -1,143 +1,287 @@
-*{
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
     font-size: 14px;
 }
 
-body{
+body {
+    min-height: 100vh;
+    padding: 2rem;
+
     background-image: url("/frontend/assets/cute.jpg");
     background-repeat: no-repeat;
-    background-size: 100vw 100vh;
+    background-size: cover;
+    background-position: center;
+
     display: flex;
+    align-items: flex-start;
     justify-content: flex-end;
 
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
 }
 
-.form{
-    background-color: #fff;
-    border-radius: 1rem;
-    width: 25rem;
-    margin-top: 5rem;
-    margin-right: 5rem;
-    padding: 1rem;
+/* Dùng chung cho Login / Signup / Forgot */
+.form,
+#signup-form,
+#forgot-form {
+    width: 100%;
+    max-width: 25rem;
+    margin-top: 3rem;
+    margin-right: 3rem;
+    padding: 1.5rem;
+
     display: flex;
     flex-direction: column;
     gap: 1rem;
+
+    background-color: #ffffff;
+    border-radius: 1rem;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
-
-.image-form{
+.image-form {
     text-align: center;
 }
-.title h1{
-    font-size: 2.1rem;
-    font-weight: bold;
-}
-.title span{
-    font-size: 1.4rem;
+
+.image-form img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
-.email{
+.title {
+    margin-top: 0.75rem;
+}
+
+.title h1 {
+    margin-bottom: 0.4rem;
+
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.title p,
+.title span {
+    color: #6b7280;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Form fields */
+.email,
+.password,
+.name,
+.check-password,
+.class {
     display: flex;
     flex-direction: column;
-}
-.email span{
-    font-size: 1.1rem;
-    font-weight: bold;
-}
-.email input{
-    width: 100%;
-    height: 2.5rem;
-    
+    gap: 0.4rem;
 }
 
-.password{
+.email label,
+.password label,
+.name label,
+.check-password label,
+.class label,
+.email span,
+.password span,
+.name span,
+.check-password span,
+.class span {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.email input,
+.password input,
+.name input,
+.check-password input,
+.class select {
+    width: 100%;
+    min-height: 2.8rem;
+    padding: 0.65rem 0.8rem;
+
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+
+    background-color: #ffffff;
+    color: #111827;
+
+    font-size: 1rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.email input:focus,
+.password input:focus,
+.name input:focus,
+.check-password input:focus,
+.class select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Login remember / forgot */
+.password-remember {
     display: flex;
-    flex-direction: column;
-}
-.password span{
-    font-size: 1.1rem;
-    font-weight: bold;
-}
-.password input{
-    width: 100%;
-    height: 2.5rem;
-    
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
-.name{
+.password-remember__remembered {
     display: flex;
-    flex-direction: column;
-}
-.name span{
-    font-size: 1.1rem;
-    font-weight: bold;
-}
-.name input{
-    width: 100%;
-    height: 2.5rem;
-    
+    align-items: center;
+    gap: 0.4rem;
 }
 
-.check-password{
-    display: flex;
-    flex-direction: column;
-}
-.check-password span{
-    font-size: 1.1rem;
-    font-weight: bold;
-}
-.check-password input{
-    width: 100%;
-    height: 2.5rem;
-    
+.password-remember__remembered label,
+.password-remember__remembered span {
+    font-size: 0.95rem;
 }
 
-.class{
-    display: flex;
-    flex-direction: column;
-}
-.class span{
-    font-size: 1.1rem;
-    font-weight: bold;
-}
-.class select{
-    width: 100%;
-    height: 2.5rem;
-    
+.password-remember__forgot a {
+    color: #2563eb;
+    font-size: 0.95rem;
+    text-decoration: none;
 }
 
+.password-remember__forgot a:hover {
+    text-decoration: underline;
+}
+
+/* Divider */
 .ozone {
     position: relative;
-    margin: 5px 0;
+    margin: 0.5rem 0;
     text-align: center;
 }
 
 .ozone hr {
     border: none;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid #d1d5db;
 }
+
 .ozone span {
     position: absolute;
     top: 50%;
     left: 50%;
+
+    padding: 0 0.7rem;
+
+    background-color: #ffffff;
+    color: #6b7280;
+
+    font-size: 0.9rem;
+
     transform: translate(-50%, -50%);
-    padding: 0 5px;
-    background-color: white;
 }
 
-.google button{
+/* Common buttons */
+.classic button,
+.google button {
     width: 100%;
-    height: 3rem;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+
     border-radius: 0.5rem;
-    background-color: white;
-    font-size: 1.3rem;
-    color: blue;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.1s ease;
 }
 
-.classic button{
-    width: 100%;
-    height: 3rem;
-    background-color: blue;
-    color: white;
-    border-radius: 0.5rem;
-    font-size: 1.3rem;
+.classic button {
+    border: 1px solid #2563eb;
+
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.classic button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.google button {
+    border: 1px solid #2563eb;
+
+    background-color: #ffffff;
+    color: #2563eb;
+}
+
+.google button:hover:not(:disabled) {
+    background-color: #eff6ff;
+}
+
+.classic button:active:not(:disabled),
+.google button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.classic button:disabled,
+.google button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+
+        align-items: center;
+        justify-content: center;
+
+        background-size: cover;
+    }
+
+    .form,
+    #signup-form,
+    #forgot-form {
+        max-width: 28rem;
+
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0.75rem;
+    }
+
+    .form,
+    #signup-form,
+    #forgot-form {
+        padding: 1.2rem;
+        border-radius: 0.8rem;
+    }
+
+    .title h1 {
+        font-size: 1.7rem;
+    }
+
+    .password-remember {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
 }

@@ -1,47 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Quên mật khẩu</title>
+
+    <link
+        rel="stylesheet"
+        href="../authenticator.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="forgot.css"
+    >
+
+    <link rel="stylesheet" href="/frontend/components/layout/shared-layout.css">
+    <script src="/frontend/components/layout/shared-layout.js" defer></script>
+
+    <script
+        src="forgot.js"
+        defer
+    ></script>
+
 </head>
 
-<link rel="stylesheet" href="forgot.css">
-<link rel="stylesheet" href="../authenticator.css">
 
-<body>
-    <form id="Form">
+<body class="shared-layout shared-auth-page">
+
+<main>
+
+    <form
+        id="forgot-form"
+        novalidate
+    >
+
         <div class="image-form">
+
             <div class="form-forgot-logo">
-                <img src="/frontend/assets/logo.jpg" alt="logo.jpg">
+
+                <img
+                    src="/frontend/assets/logo.jpg"
+                    alt="Logo"
+                >
+
             </div>
+
+
             <div class="title">
-                <h1>Quen mat khau</h1>
-                <span>Nhap email de nhap lien ket dat lai mat khau</span>
+
+                <h1>
+                    Quên mật khẩu
+                </h1>
+
+                <p>
+                    Nhập email để nhận liên kết
+                    đặt lại mật khẩu
+                </p>
+
             </div>
+
         </div>
+
+
         <div class="email">
-            <span>Email</span>
-            <input type="email" name="user-email" id="your email">
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+            >
+
         </div>
+
+
+        <p
+            id="forgot-message"
+            role="alert"
+            aria-live="polite"
+        ></p>
+
+
         <div class="forgot-send">
+
             <div class="classic">
-                <button>Dang nhap</button>
+
+                <button
+                    type="submit"
+                    id="forgot-button"
+                >
+                    Gửi liên kết
+                </button>
+
             </div>
+
+
             <div class="ozone">
+
                 <hr>
-                <span>hoac</span>
+
+                <span>
+                    hoặc
+                </span>
+
             </div>
+
+
             <div class="go-back">
-                <button id="listen-button" type="button">Quay lai dang nhap</button>
+
+                <button
+                    id="back-button"
+                    type="button"
+                >
+                    Quay lại đăng nhập
+                </button>
+
             </div>
+
         </div>
+
+
         <div class="email-check">
-            <span>Vui long kiem tra hop thu den va thu muc Spam neu ban khong nhan duoc email</span>
+
+            <p>
+                Vui lòng kiểm tra hộp thư đến
+                và thư mục Spam nếu bạn
+                không nhận được email.
+            </p>
+
         </div>
+
     </form>
+
+</main>
+
 </body>
 
-    <script src="forgot.js"></script>
-    
 </html>

@@ -1,0 +1,1 @@
+vui lòng chỉ sửa chức năng và cập nhật code ko chạy test, ưu tiên tiết kiệm token, code dễ hiểu rõ ràng ko quá phức tạp

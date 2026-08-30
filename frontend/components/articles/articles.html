@@ -12,10 +12,12 @@
     <title>Blog Học Sinh — Bài viết</title>
 
     <link rel="stylesheet" href="articles.css">
+    <link rel="stylesheet" href="/frontend/components/layout/shared-layout.css">
+    <script src="/frontend/components/layout/shared-layout.js" defer></script>
 </head>
 
 
-<body>
+<body class="shared-layout">
 
     <!-- =====================================================
          HEADER
@@ -26,7 +28,7 @@
         <!-- LOGO -->
 
         <a
-            href="/frontend/home/index.html"
+            href="/frontend/components/home/index.html"
             class="logo"
             aria-label="Blog Học Sinh"
         >
@@ -47,7 +49,7 @@
         >
 
             <a
-                href="/frontend/home/index.html"
+                href="/frontend/components/home/index.html"
             >
                 🏠
                 <span>Trang chủ</span>
@@ -55,7 +57,7 @@
 
 
             <a
-                href="/frontend/bai-viet/articles.html"
+                href="/frontend/components/articles/articles.html"
                 class="active"
                 aria-current="page"
             >
@@ -606,7 +608,7 @@
                  TOPIC CARDS
                  ================================================= -->
 
-            <div class="topic-row">
+            <div class="topic-row" id="topic-list">
 
 
                 <a
@@ -822,7 +824,7 @@
                  ARTICLE GRID
                  ================================================= -->
 
-            <div class="article-grid">
+            <div class="article-grid" id="article-list">
 
 
                 <!-- ARTICLE 1 -->
@@ -1401,6 +1403,7 @@
 
             <nav
                 class="pagination"
+                id="article-pagination"
                 aria-label="Phân trang"
             >
 

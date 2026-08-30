@@ -1,36 +1,124 @@
+/* sign-up.css */
 
-.term span{
-    font-size: 1.3rem;
+#signup-form {
+    width: 100%;
 }
 
-.term a{
-    font-size: 1.3rem;
+.term {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
 }
 
-.sign-up{
+.term input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.term label {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.term a {
+    font-size: inherit;
+    color: #1d4ed8;
+    text-decoration: none;
+}
+
+.term a:hover {
+    text-decoration: underline;
+}
+
+.sign-up {
     display: flex;
     flex-direction: column;
-    text-align: center;
     gap: 1.2rem;
-}
-
-.acc-has-been-created button{
-    width: 100%;
-    height: 3rem;
-    background-color: blue;
-    color: white;
-    border-radius: 0.5rem;
-    font-size: 1.3rem;
-}
-.owned-acc{
     text-align: center;
-    
 }
 
-.owned-acc a{
-    font-size: 1.2rem;
+.acc-has-been-created button {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.1s ease;
 }
 
-.owned-acc span{
-    font-size: 1.2rem;
+.acc-has-been-created button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+.acc-has-been-created button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.acc-has-been-created button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.owned-acc {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.owned-acc span,
+.owned-acc a {
+    font-size: 1rem;
+}
+
+.owned-acc a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.owned-acc a:hover {
+    text-decoration: underline;
+}
+
+#signup-message {
+    min-height: 1.4rem;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+#signup-message.error {
+    color: #dc2626;
+}
+
+#signup-message.success {
+    color: #15803d;
+}
+
+.logo-icon img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 480px) {
+    .term label,
+    .owned-acc span,
+    .owned-acc a {
+        font-size: 0.95rem;
+    }
+
+    .acc-has-been-created button {
+        min-height: 2.8rem;
+    }
 }

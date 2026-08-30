@@ -1,67 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Đăng ký</title>
+
+    <link rel="stylesheet" href="../authenticator.css">
+
+    <link rel="stylesheet" href="sign-up.css">
+    <link rel="stylesheet" href="/frontend/components/layout/shared-layout.css">
+    <script src="/frontend/components/layout/shared-layout.js" defer></script>
+
 </head>
 
-<link rel="stylesheet" href="sign-up.css">
-<link rel="stylesheet" href="../authenticator.css">
+<body class="shared-layout shared-auth-page">
 
-<body>
-    <form id="Form">
-        <div class="image-form">
-            <div class="logo.icon">
-                <img src="/frontend/assets/logo.jpg" alt="logo.jpg">
+    <main>
+
+        <form id="signup-form" novalidate>
+
+            <div class="image-form">
+
+                <div class="logo-icon">
+
+                    <img src="/frontend/assets/logo.jpg" alt="Logo">
+
+                </div>
+
+                <div class="title">
+
+                    <h1>Đăng ký</h1>
+
+                    <p>
+                        Tạo tài khoản học sinh của bạn
+                    </p>
+
+                </div>
+
             </div>
-            <div class="title">
-                <h1>Dang ky</h1>
-                <span>Tao tai khoan hoc sinh cua ban</span>
+
+
+            <div class="name">
+
+                <label for="full-name">
+                    Họ và tên
+                </label>
+
+                <input type="text" id="full-name" name="full_name" autocomplete="name" required>
+
             </div>
-        </div>
-        <div class="name">
-            <span>Ho va ten</span>
-            <input type="text" name="user-name" id="your-name">
-        </div>
-        <div class="email">
-            <span>Email</span>
-            <input type="email" name="user-email" id="your-email">
-        </div>
-        <div class="password">
-            <span>Mat khau</span>
-            <input type="password" name="user-password" id="your-password">
-        </div>
-        <div class="check-password">
-            <span>Mat khau</span>
-            <input type="password" name="checked-user-password" id="checked-your-password">
-        </div>
-        <div class="class">
-            <span>Lop</span>
-            <select name="class" id="class">
-            </select>
-        </div>
-        <div class="accpect-term">
-            <div class="term">
-                <input type="checkbox" name="acc-term" id="acc-term">
-                <span>Toi dong y voi <a href="">Dieu khoang su dung</a> va <a href="">chinh sach bao mat</a></span>
+
+
+            <div class="email">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input type="email" id="email" name="email" autocomplete="email" required>
+
             </div>
-        </div>
-        <div class="sign-up">
-            <div class="acc-has-been-created">
-                <button>Dang nhap</button>
+
+
+            <div class="password">
+
+                <label for="password">
+                    Mật khẩu
+                </label>
+
+                <input type="password" id="password" name="password" autocomplete="new-password" minlength="6" required>
+
             </div>
-            <div class="ozone">
-                <hr>
-                <span>hoac</span>
+
+
+            <div class="check-password">
+
+                <label for="confirm-password">
+                    Xác nhận mật khẩu
+                </label>
+
+                <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password"
+                    minlength="6" required>
+
             </div>
-            <div class="google">
-                <button>Tiep tuc voi Google</button>
+
+
+            <div class="class">
+
+                <label for="student-class">
+                    Lớp
+                </label>
+
+                <select id="student-class" name="class_name" required>
+
+                    <option value="">
+                        -- Chọn lớp --
+                    </option>
+
+                    <option value="10A1">
+                        10A1
+                    </option>
+
+                    <option value="10A2">
+                        10A2
+                    </option>
+
+                    <option value="11A1">
+                        11A1
+                    </option>
+
+                    <option value="12A1">
+                        12A1
+                    </option>
+
+                </select>
+
             </div>
-        </div>
-        <div class="owned-acc">
-            <span>Da ca tai khoan? <a href="../login/login.html">Dang nhap</a></span>
-        </div>
-    </form>
+
+
+            <div class="accpect-term">
+
+                <div class="term">
+
+                    <input type="checkbox" id="accept-term" name="accept_term">
+
+                    <label for="accept-term">
+
+                        Tôi đồng ý với
+
+                        <a href="#">
+                            Điều khoản sử dụng
+                        </a>
+
+                        và
+
+                        <a href="#">
+                            Chính sách bảo mật
+                        </a>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <p id="signup-message" role="alert" aria-live="polite"></p>
+
+
+            <div class="sign-up">
+
+                <div class="acc-has-been-created">
+
+                    <button type="submit" id="signup-button">
+                        Đăng ký
+                    </button>
+
+                </div>
+
+
+                <div class="ozone">
+
+                    <hr>
+
+                    <span>
+                        hoặc
+                    </span>
+
+                </div>
+
+
+                <div class="google">
+
+                    <button type="button" id="google-signup-button">
+                        Tiếp tục với Google
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="owned-acc">
+
+                <span>
+                    Đã có tài khoản?
+                </span>
+
+                <a href="../login/login.html">
+                    Đăng nhập
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="sign-up.js" defer></script>
+
+
 </body>
+
 </html>

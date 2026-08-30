@@ -275,11 +275,40 @@ section#Topic {
     background-color: white;
 }
 
-.topic-ideas img {
-    width: 5rem;
-    height: 5rem;
+.topic-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 39px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 800;
+}
 
-    border-radius: 10px;
+.topic-ideas.math .topic-icon {
+    color: #56ad6d;
+    background: #eaf8ee;
+}
+
+.topic-ideas.literature .topic-icon {
+    color: #dc637b;
+    background: #fff0f3;
+}
+
+.topic-ideas.english .topic-icon {
+    color: #806dd2;
+    background: #f1edff;
+}
+
+.topic-ideas.python .topic-icon {
+    color: #c08a21;
+    background: #fff5df;
+}
+
+.topic-ideas.science .topic-icon {
+    color: #4ea39e;
+    background: #e7f7f5;
 }
 
 .info {
@@ -456,12 +485,25 @@ section#Topic {
     cursor: pointer;
 }
 
+.date-month-year button:hover {
+    color: #3178c6;
+}
+
 /* =========================
    LESSON LIST
 ========================= */
 
 .all-room {
     width: 100%;
+}
+
+.schedule-empty {
+    padding: 1.25rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    color: #888;
+    text-align: center;
+    background: white;
 }
 
 /* ONE ROW */

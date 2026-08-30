@@ -1563,3 +1563,9 @@ img {
         margin-right: -2px;
     }
 }
+
+.article-detail-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}

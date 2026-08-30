@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang học tập</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="/frontend/components/layout/shared-layout.css">
+    <script src="/frontend/components/layout/shared-layout.js" defer></script>
+</head>
+<body class="shared-layout">
+    <header>
+        <div class="logo"><img src="/frontend/assets/logo.jpg" alt="Logo"></div>
+        <div class="menu">
+            <nav>
+                <a href="/frontend/components/home/index.html">🏠 Trang chủ</a>
+                <a href="/frontend/components/articles/articles.html">📄 Bài viết</a>
+                <a href="#">🧠 Chủ đề</a>
+                <a href="#">📝 Bài tập</a>
+            </nav>
+        </div>
+        <div class="important">
+            <div class="search-history"><input type="search" id="search" placeholder="Tìm kiếm..."></div>
+            <div class="notification"><span>🔔</span></div>
+            <div id="information" class="ur-acc">
+                <img src="/frontend/assets/DON-CUTE.jpg" alt="Ảnh đại diện">
+                <div class="information">
+                    <span class="user-name"></span>
+                    <span class="class-name"></span>
+                </div>
+            </div>
+            <div id="information-login" class="ur-acc">
+                <div class="information"><a>Đăng nhập</a></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="box">
+            <div class="left">
+                <section id="theme">
+                    <div class="knowledge-everyday">
+                        <div class="title"><span id="welcome-message">Xin chào! 👋</span></div>
+                        <div class="main-topic"><span>Khám phá kiến thức</span><span>mỗi ngày</span></div>
+                        <div class="write"><span>Đọc bài hay, học điều mới và phát triển bản thân mỗi ngày cùng Blog Học Sinh!</span></div>
+                        <div class="ur-action">
+                            <button type="button">Khám phá bài viết 📀</button>
+                            <button type="button">Làm bài tập 📝</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="Topic">
+                    <div class="title"><span>📖 Chủ đề phổ biến</span></div>
+                    <div class="topic" id="topic-list"></div>
+                </section>
+
+                <section id="some-featured">
+                    <div class="title">
+                        <span>🌟 Bài viết nổi bật</span>
+                        <a href="/frontend/components/articles/articles.html">Xem tất cả →</a>
+                    </div>
+                    <div class="topic" id="featured-post-list"></div>
+                </section>
+            </div>
+
+            <aside class="right">
+                <section id="schedule">
+                    <div class="group">
+                        <div class="title"><span>📆 Lịch học</span></div>
+                        <div class="addition"><a href="#">Xem thêm →</a></div>
+                    </div>
+                    <div class="calendar">
+                        <div class="date-month-year">
+                            <button id="schedule-prev-date" type="button" aria-label="Ngày trước">&larr;</button>
+                            <span id="schedule-date"></span>
+                            <button id="schedule-next-date" type="button" aria-label="Ngày tiếp theo">&rarr;</button>
+                        </div>
+                        <div class="all-room" id="schedule-list"></div>
+                        <div class="show-all"><button type="button">Xem thời khóa biểu đầy đủ</button></div>
+                    </div>
+                </section>
+
+                <section id="saved">
+                    <div class="title"><span>📌 Bài viết đã lưu</span><a href="#">Xem tất cả →</a></div>
+                    <div class="list-of-saved-post" id="saved-post-list"></div>
+                </section>
+
+                <section id="active">
+                    <div class="title"><span>⚡ Hoạt động gần đây</span><a href="#">Xem tất cả →</a></div>
+                    <div class="activity-at-the-moment" id="activity-list"></div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer><p>© 2026 Trang học tập của Huy</p></footer>
+    <script src="index.js"></script>
+</body>
+</html>

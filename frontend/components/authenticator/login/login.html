@@ -1,61 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Đăng nhập</title>
+
+    <link rel="stylesheet" href="../authenticator.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="/frontend/components/layout/shared-layout.css">
+
+    <script src="login.js" defer></script>
+    <script src="/frontend/components/layout/shared-layout.js" defer></script>
 </head>
 
-<link rel="stylesheet" href="../authenticator.css">
-<link rel="stylesheet" href="login.css">
+<body class="shared-layout shared-auth-page">
 
-<body>
-    <form class="form" id="login-form">
+<main>
+    <form class="form" id="login-form" novalidate>
+
         <div class="image-form">
+
             <div class="login-image">
-                <img src="/frontend/assets/logo.jpg" alt="logo.jpg">
+                <img
+                    src="/frontend/assets/logo.jpg"
+                    alt="Logo"
+                >
             </div>
+
             <div class="title">
-                <h1>Dang nhap</h1>
-                <span>Chao mung ban quay lai</span>
+                <h1>Đăng nhập</h1>
+                <p>Chào mừng bạn quay lại</p>
             </div>
+
         </div>
+
         <div class="email">
-            <span>Email</span>
-            <input type="email" name="user-email" id="your-email">
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+            >
+
         </div>
+
         <div class="password">
-            <span>Password</span>
-            <input type="password" name="user-password" id="your-password">
+
+            <label for="password">
+                Mật khẩu
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                required
+            >
+
         </div>
+
         <div class="password-remember">
+
             <div class="password-remember__remembered">
-                <input type="checkbox" name="remember-password" id="remember-password">
-                <span>Ghi nho dang nhap</span>
+
+                <input
+                    type="checkbox"
+                    id="remember-me"
+                    name="remember_me"
+                >
+
+                <label for="remember-me">
+                    Ghi nhớ đăng nhập
+                </label>
+
             </div>
+
             <div class="password-remember__forgot">
-                <a href="../forgot-password/forgot.html">Quen mat khau?</a>
+
+                <a href="../forgot-password/forgot.html">
+                    Quên mật khẩu?
+                </a>
+
             </div>
+
         </div>
+
+        <p
+            id="login-message"
+            role="alert"
+            aria-live="polite"
+        ></p>
+
         <div class="dang-nhap">
+
             <div class="classic">
-                <button type="submit">Dang nhap</button>
+
+                <button
+                    type="submit"
+                    id="login-button"
+                >
+                    Đăng nhập
+                </button>
+
             </div>
+
             <div class="ozone">
                 <hr>
-                <span>hoac</span>
+                <span>hoặc</span>
             </div>
+
             <div class="google">
-                <button>Tiep tuc voi Google</button>
+
+                <button
+                    type="button"
+                    id="google-login-button"
+                >
+                    Tiếp tục với Google
+                </button>
+
             </div>
+
         </div>
+
         <div class="new-acc">
-            <span>Chua co tai khoan?</span>
-            <a href="../sign-up/sign-up.html">Dang ky</a>
+
+            <span>Chưa có tài khoản?</span>
+
+            <a href="../sign-up/sign-up.html">
+                Đăng ký
+            </a>
+
         </div>
+
     </form>
+</main>
+
 </body>
-
-
-<script src="login.js"></script>
 </html>

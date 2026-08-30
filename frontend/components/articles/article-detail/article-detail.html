@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết bài viết — Blog Học Sinh</title>
+    <link rel="stylesheet" href="article-detail.css">
+    <link rel="stylesheet" href="/frontend/components/layout/shared-layout.css">
+    <script src="/frontend/components/layout/shared-layout.js" defer></script>
+</head>
+<body class="shared-layout">
+    <header class="header">
+        <div class="header-inner">
+            <a href="/frontend/components/home/index.html" class="logo">
+                <span class="logo-icon"></span>
+                <span>Blog Học Sinh</span>
+            </a>
+
+            <nav class="nav">
+                <a class="nav-item" href="/frontend/components/home/index.html">
+                    <span class="nav-icon">⌂</span>
+                    Trang chủ
+                </a>
+
+                <a class="nav-item" href="/frontend/components/articles/articles.html">
+                    <span class="nav-icon">▤</span>
+                    Bài viết
+                </a>
+
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">✿</span>
+                    Chủ đề
+                </a>
+
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">☷</span>
+                    Bài tập
+                </a>
+            </nav>
+
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm bài viết, chủ đề...">
+                <span>⌕</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="/frontend/components/home/index.html">⌂ Trang chủ</a>
+            <span>›</span>
+
+            <a href="/frontend/components/articles/articles.html">Bài viết</a>
+            <span>›</span>
+
+            <span id="breadcrumb-subject"></span>
+            <span>›</span>
+
+            <span id="breadcrumb-title">Đang tải...</span>
+        </div>
+
+        <div id="article-loading" class="loading-message">
+            Đang tải bài viết...
+        </div>
+
+        <div class="layout" id="article-layout" hidden>
+            <article class="main-content">
+
+                <div class="hero">
+                    <img id="article-image" src="" alt="">
+                </div>
+
+                <span class="category" id="article-subject"></span>
+
+                <h1 id="article-title"></h1>
+
+                <p class="subtitle" id="article-summary"></p>
+
+                <div class="article-meta">
+                    <div class="author">
+                        <img
+                            class="author-avatar"
+                            id="author-avatar"
+                            src=""
+                            alt=""
+                        >
+
+                        <div>
+                            <div class="author-name" id="author-name"></div>
+                            <div class="author-class" id="author-class"></div>
+                        </div>
+                    </div>
+
+                    <div class="meta-info">
+                        <span>
+                            ◷ <span id="read-time"></span> phút đọc
+                        </span>
+
+                        <span>
+                            ▣ <span id="published-at"></span>
+                        </span>
+
+                        <span>
+                            ◉ <span id="view-count"></span> lượt xem
+                        </span>
+                    </div>
+
+                    <div class="article-actions">
+                        <button
+                            type="button"
+                            class="outline-button"
+                            id="save-article"
+                        >
+                            ♡ &nbsp; Lưu bài viết
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nội dung bài viết -->
+                <div id="article-content"></div>
+
+                <!-- ==================================
+                     COMMENTS
+                =================================== -->
+
+                <section class="comments-section">
+
+                    <div class="comments-header">
+                        <h3>
+                            Bình luận
+                            (<span id="comment-count">0</span>)
+                        </h3>
+
+                        <select id="comment-sort" class="comment-sort">
+                            <option value="newest">
+                                Mới nhất
+                            </option>
+
+                            <option value="oldest">
+                                Cũ nhất
+                            </option>
+
+                            <option value="popular">
+                                Nhiều lượt thích
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Comment form -->
+
+                    <div class="comment-form">
+
+                        <img
+                            id="current-user-avatar"
+                            class="comment-avatar"
+                            src="/frontend/assets/images/default-avatar.png"
+                            alt="Avatar"
+                        >
+
+                        <div class="comment-form-box">
+
+                            <input
+                                id="comment-input"
+                                type="text"
+                                placeholder="Viết bình luận của bạn..."
+                                maxlength="1000"
+                            >
+
+                            <button
+                                type="button"
+                                id="submit-comment"
+                            >
+                                Gửi
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- Login notice -->
+
+                    <div
+                        id="comment-login-message"
+                        class="comment-login-message"
+                        hidden
+                    >
+                        Bạn cần đăng nhập để bình luận.
+                    </div>
+
+                    <!-- Loading -->
+
+                    <div
+                        id="comments-loading"
+                        class="comments-loading"
+                    >
+                        Đang tải bình luận...
+                    </div>
+
+                    <!-- Comment list -->
+
+                    <div
+                        id="comment-list"
+                        class="comment-list"
+                    ></div>
+
+                    <!-- Empty -->
+
+                    <div
+                        id="comments-empty"
+                        class="comments-empty"
+                        hidden
+                    >
+                        Chưa có bình luận nào. Hãy là người đầu tiên bình luận!
+                    </div>
+
+                    <!-- Load more -->
+
+                    <div class="comments-load-more">
+                        <button
+                            type="button"
+                            id="load-more-comments"
+                            class="load-more-comments"
+                            hidden
+                        >
+                            Xem thêm bình luận
+                        </button>
+                    </div>
+
+                </section>
+
+            </article>
+
+            <aside class="sidebar">
+
+                <div class="side-card">
+                    <div class="side-card-title">
+                        <span>▣ &nbsp; Mục lục</span>
+                    </div>
+
+                    <div id="table-of-contents"></div>
+                </div>
+
+                <div class="side-card">
+                    <div class="side-card-title">
+                        <span>🔗 &nbsp; Bài viết liên quan</span>
+
+                        <a href="/frontend/components/articles/articles.html">
+                            Xem tất cả →
+                        </a>
+                    </div>
+
+                    <div id="related-articles"></div>
+                </div>
+
+                <div class="side-card promo">
+                    <h3>Khám phá thêm nhiều bài viết hay!</h3>
+
+                    <p>
+                        Cập nhật kiến thức mỗi ngày cùng Blog Học Sinh.
+                    </p>
+
+                    <a
+                        class="promo-button"
+                        href="/frontend/components/articles/articles.html"
+                    >
+                        Xem tất cả bài viết →
+                    </a>
+
+                    <div class="student">
+                        👨🏻‍🎓
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <script src="article-detail.js"></script>
+</body>
+</html>
